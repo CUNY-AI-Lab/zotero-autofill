@@ -73,7 +73,7 @@ test("catalog rows keep text-generation only, recommended first, then by order",
   assert.deepEqual(
     rows.map((r) => r.id),
     [
-      "deepseek-v4.1-flash-1017",
+      "deepseek-v4.1-flash-1214",
       "glm-5.3",
       "gpt-oss-120b",
       "glm-4.7",
@@ -96,7 +96,7 @@ test("the catalog is fetched without credentials, cached, and persisted with a t
   assert.equal(gets[0].options.headers.Authorization, undefined);
   const saved = JSON.parse(prefs.catalogCache);
   assert.equal(saved.fetchedAt, now);
-  assert.equal(saved.models[0].id, "deepseek-v4.1-flash-1017");
+  assert.equal(saved.models[0].id, "deepseek-v4.1-flash-1214");
 });
 
 test("a persisted catalog is reused within a day and refreshed after it", async () => {
@@ -118,9 +118,9 @@ test("catalog IDs are sent as-is and legacy values still resolve", async () => {
   await llm.callOpenRouter([]);
   assert.equal(sentModel(), "glm-5.3");
   for (const [saved, id] of [
-    ["deepseek/deepseek-v4-pro", "deepseek-v4.1-flash-1017"],
-    ["deepseek-v4-pro", "deepseek-v4.1-flash-1017"],
-    ["deepseek/deepseek-v4.1-flash", "deepseek-v4.1-flash-1017"],
+    ["deepseek/deepseek-v4-pro", "deepseek-v4.1-flash-1214"],
+    ["deepseek-v4-pro", "deepseek-v4.1-flash-1214"],
+    ["deepseek/deepseek-v4.1-flash", "deepseek-v4.1-flash-1214"],
   ]) {
     reset(saved);
     await llm.callOpenRouter([]);
@@ -133,8 +133,8 @@ test("catalog IDs are sent as-is and legacy values still resolve", async () => {
 test("a saved model that left the catalog migrates to the default with one notice", async () => {
   reset("retired-model-x");
   await llm.callOpenRouter([]);
-  assert.equal(prefs.llmModel, "deepseek-v4.1-flash-1017");
-  assert.equal(sentModel(), "deepseek-v4.1-flash-1017");
+  assert.equal(prefs.llmModel, "deepseek-v4.1-flash-1214");
+  assert.equal(sentModel(), "deepseek-v4.1-flash-1214");
   assert.equal(notices.length, 1);
   assert.match(notices[0], /retired-model-x.*no longer offered/);
   await llm.callOpenRouter([]);
@@ -144,8 +144,8 @@ test("a saved model that left the catalog migrates to the default with one notic
 test("a saved DeepSeek V4 Pro 0813 choice migrates once Workers AI retires it", async () => {
   reset("deepseek-v4-pro-0813");
   await llm.callOpenRouter([]);
-  assert.equal(prefs.llmModel, "deepseek-v4.1-flash-1017");
-  assert.equal(sentModel(), "deepseek-v4.1-flash-1017");
+  assert.equal(prefs.llmModel, "deepseek-v4.1-flash-1214");
+  assert.equal(sentModel(), "deepseek-v4.1-flash-1214");
   assert.equal(notices.length, 1);
   assert.match(notices[0], /deepseek-v4-pro-0813.*no longer offered/);
 });
@@ -157,7 +157,7 @@ test("when the catalog cannot be fetched the built-in models still work and noth
   assert.equal(prefs.llmModel, "glm-5.3");
   assert.deepEqual(
     catalog.getCatalogModels().map((m) => m.id),
-    ["deepseek-v4.1-flash-1017", "glm-5.3"],
+    ["deepseek-v4.1-flash-1214", "glm-5.3"],
   );
   assert.equal(sentModel(), "glm-5.3");
   // A failed fetch is not retried on every call.

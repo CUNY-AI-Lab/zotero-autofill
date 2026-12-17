@@ -33,7 +33,7 @@ const RETRY_AFTER_FAILURE_MS = 5 * 60 * 1000;
  */
 export const FALLBACK_CAIL_MODELS: CatalogModel[] = [
   {
-    id: "deepseek-v4.1-flash-1017",
+    id: "deepseek-v4.1-flash-1214",
     name: "DeepSeek V4.1 Flash",
     order: 1,
     recommended: true,
