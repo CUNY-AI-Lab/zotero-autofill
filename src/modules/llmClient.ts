@@ -281,11 +281,11 @@ export const PROVIDER_MODEL_IDS: Record<
 > = {
   "deepseek/deepseek-v4.1-flash": {
     openrouter: "deepseek/deepseek-v4.1-flash",
-    cail: "deepseek-v4.1-flash-1017",
+    cail: "deepseek-v4.1-flash-1214",
   },
   "deepseek/deepseek-v4-pro": {
     openrouter: "deepseek/deepseek-v4-pro",
-    cail: "deepseek-v4.1-flash-1017",
+    cail: "deepseek-v4.1-flash-1214",
   },
 };
 

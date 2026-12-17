@@ -150,7 +150,7 @@ describe("CAIL Gateway client in real Zotero", function () {
       object: "list",
       data: [
         {
-          id: "deepseek-v4.1-flash-1017",
+          id: "deepseek-v4.1-flash-1214",
           name: "DeepSeek V4.1 Flash",
           order: 1,
           recommended: true,
@@ -172,14 +172,14 @@ describe("CAIL Gateway client in real Zotero", function () {
     await api().ensureCatalogAndModel();
     assert.equal(
       Zotero.Prefs.get(`${config.prefsPrefix}.llmModel`, true),
-      "deepseek-v4.1-flash-1017",
+      "deepseek-v4.1-flash-1214",
     );
     const cache = JSON.parse(
       Zotero.Prefs.get(`${config.prefsPrefix}.catalogCache`, true) as string,
     );
     assert.deepEqual(
       cache.models.map((m: { id: string }) => m.id),
-      ["deepseek-v4.1-flash-1017", "glm-5.3"],
+      ["deepseek-v4.1-flash-1214", "glm-5.3"],
     );
     clearPref("catalogCache");
     clearPref("llmModel");

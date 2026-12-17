@@ -150,11 +150,11 @@ describe("settings pane in real Zotero", function () {
     // Recommended text models plus the built-in fallback pair, in catalog
     // order; image models and unrecommended extras are left out.
     assert.deepEqual(values(), [
-      "deepseek-v4.1-flash-1017",
+      "deepseek-v4.1-flash-1214",
       "glm-5.3",
       "gpt-oss-120b",
     ]);
-    assert.equal(menu.value, "deepseek-v4.1-flash-1017");
+    assert.equal(menu.value, "deepseek-v4.1-flash-1214");
     menu.value = "glm-5.3";
     menu.dispatchEvent(new win.Event("command", { bubbles: true }));
     assert.equal(getPref("llmModel"), "glm-5.3");
