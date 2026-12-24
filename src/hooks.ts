@@ -140,9 +140,26 @@ function menuPopup(win: Window, selector: string) {
   return win.document.querySelector(selector) as XUL.MenuPopup;
 }
 
+/**
+ * Add an entry to the end of a menu. The toolkit writes hidden="false",
+ * disabled="false" and checked="false" on every entry, and from Zotero 11 the
+ * mere presence of those attributes hides or disables it, so drop them.
+ */
+function addMenuEntry(
+  menus: MenuManager,
+  popup: XUL.MenuPopup,
+  options: Parameters<MenuManager["register"]>[1],
+) {
+  if (menus.register(popup, options) === false) return;
+  const entry = popup.lastElementChild;
+  for (const attribute of ["hidden", "disabled", "checked"])
+    if (entry?.getAttribute(attribute) === "false")
+      entry.removeAttribute(attribute);
+}
+
 function registerContextMenu(win: Window, menus: MenuManager) {
   // Right-click menu on items: "Enrich Metadata from Online Sources"
-  menus.register(menuPopup(win, "#zotero-itemmenu"), {
+  addMenuEntry(menus, menuPopup(win, "#zotero-itemmenu"), {
     tag: "menuitem",
     label: getString("menu-enrich-metadata"),
     commandListener: () => {
@@ -162,7 +179,7 @@ function registerContextMenu(win: Window, menus: MenuManager) {
 
 function registerToolsMenu(win: Window, menus: MenuManager) {
   const toolsPopup = menuPopup(win, "#menu_ToolsPopup");
-  menus.register(toolsPopup, {
+  addMenuEntry(menus, toolsPopup, {
     tag: "menuitem",
     label: "Undo Metadata Changes…",
     commandListener: () => {
@@ -170,7 +187,7 @@ function registerToolsMenu(win: Window, menus: MenuManager) {
     },
   });
   // Tools menu: "Import Bibliography Text..."
-  menus.register(toolsPopup, {
+  addMenuEntry(menus, toolsPopup, {
     tag: "menuitem",
     label: getString("menu-import-bibliography"),
     commandListener: () => {

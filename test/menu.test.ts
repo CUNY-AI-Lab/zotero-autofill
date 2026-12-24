@@ -9,6 +9,14 @@ describe("item context menu", function () {
   const label = "Enrich Metadata from Online Sources";
   const created: Zotero.Item[] = [];
 
+  // From Zotero 11 the mere presence of these attributes hides or disables an
+  // entry, so hidden="false" hides it (issue #41).
+  function assertUsable(entry: Element) {
+    const name = entry.getAttribute("label");
+    for (const attribute of ["hidden", "disabled", "checked"])
+      assert.isFalse(entry.hasAttribute(attribute), `"${name}" ${attribute}`);
+  }
+
   before(function () {
     setPref("autoEnrichOnImport", false);
   });
@@ -40,9 +48,19 @@ describe("item context menu", function () {
         (el) => el.getAttribute("label") === label,
       );
       assert.lengthOf(entries, 1, `one entry on a ${type}`);
-      assert.notEqual(entries[0].getAttribute("hidden"), "true");
+      assertUsable(entries[0]);
     });
   }
+
+  it("shows the Tools menu entries", function () {
+    const win = Zotero.getMainWindow();
+    const popup = win.document.getElementById("menu_ToolsPopup")!;
+    const entries = Array.from(popup.children).filter((el) =>
+      /Import Bibliography|Undo Metadata/.test(el.getAttribute("label") ?? ""),
+    );
+    assert.lengthOf(entries, 2);
+    for (const entry of entries) assertUsable(entry);
+  });
 
   // Each main window carries its own entries: closing one window must not
   // strip the menus from another, and loading a window twice must not
